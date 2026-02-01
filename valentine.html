@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Be My Valentine</title>
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #0b0b0b, #5a1a2c);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #f5f5f5;
+      animation: fadeIn 1.5s ease;
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    .container {
+      max-width: 900px;
+      width: 100%;
+      padding: 70px 30px;
+      text-align: center;
+    }
+
+    .heart {
+      font-size: 90px;
+      margin-bottom: 30px;
+      animation: pulse 2s infinite;
+    }
+
+    @keyframes pulse {
+      0% {
+        transform: scale(1);
+      }
+      50% {
+        transform: scale(1.12);
+      }
+      100% {
+        transform: scale(1);
+      }
+    }
+
+    h1 {
+      font-size: clamp(2.4rem, 5vw, 3.8rem);
+      margin-bottom: 20px;
+      font-weight: 600;
+      letter-spacing: 1px;
+    }
+
+    p {
+      font-size: 1.15rem;
+      max-width: 650px;
+      margin: 0 auto 50px;
+      line-height: 1.8;
+      color: #ddd;
+    }
+
+    .buttons {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    button {
+      padding: 18px 42px;
+      font-size: 1rem;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.4);
+      cursor: pointer;
+      background: transparent;
+      color: #fff;
+      transition: all 0.4s ease;
+    }
+
+    button:hover {
+      background: #ffffff;
+      color: #111;
+      transform: translateY(-4px);
+      box-shadow: 0 15px 35px rgba(0, 0, 0, 0.4);
+    }
+
+    .message {
+      margin-top: 60px;
+      font-size: 1.4rem;
+      line-height: 1.9;
+      opacity: 0;
+      transform: translateY(20px);
+      transition: opacity 1s ease, transform 1s ease;
+    }
+
+    .message.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Background Music -->
+  <audio autoplay loop>
+    <source src="just-the-two-of-us.mp3" type="audio/mpeg">
+  </audio>
+
+  <div class="container">
+    <div class="heart">🌹</div>
+
+    <h1>Will you be my Valentine?</h1>
+
+    <p>
+      In a world that rushes past softness,  
+      you choose yourself—slowly, deeply,  
+      and without apology.
+    </p>
+
+    <div class="buttons">
+      <button onclick="accept()">Yes</button>
+      <button onclick="accept()">Yes</button>
+    </div>
+
+    <div class="message" id="message">
+      🖤✨<br><br>
+      Of course it was yes.<br><br>
+      Just the two of us—  
+      your heart and your becoming.<br><br>
+      This love is intentional.  
+      This love is forever. 🌹
+    </div>
+  </div>
+
+  <script>
+    function accept() {
+      document.getElementById("message").classList.add("show");
+    }
+  </script>
+
+</body>
+</html>
